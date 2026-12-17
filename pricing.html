@@ -1,604 +1,346 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>باقات كاشيرك</title>
-    <style>
-        :root{
-            --red:#c6382d;
-            --red-dark:#a92d25;
-            --navy:#29394d;
-            --purple:#5142df;
-            --green:#42b85b;
-            --text:#29394d;
-            --muted:#8b8b8b;
-            --bg:#f5f6f8;
-            --white:#fff;
-            --border:#e7e7e7;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#bd382a">
+<title>باقات كاشيرك</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap');
+:root{
+  --red:#bd382a;--red-dark:#8f241a;--red-soft:#fff0ed;
+  --ink:#1f2a44;--muted:#7a8494;--bg:#f4f5f8;--line:#e6e8ee;
+  --green:#2eb872;--white:#fff;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Tajawal",system-ui,Arial,sans-serif;line-height:1.6}
+a,button{font:inherit}
+button{cursor:pointer}
 
-        *{box-sizing:border-box}
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:linear-gradient(115deg,#c0392b,#8a251c);color:#fff;box-shadow:0 6px 22px #7d21152e}
+.topbar-inner{width:min(1360px,94%);height:64px;margin:auto;display:grid;grid-template-columns:48px 1fr 48px;align-items:center}
+.topbar h1{margin:0;text-align:center;font-size:clamp(19px,2.6vw,24px);font-weight:800}
+.top-icon{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;text-decoration:none}
+.top-icon:hover{background:#ffffff22}
+.top-icon svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 
-        body{
-            margin:0;
-            font-family:"Tajawal","Arial",sans-serif;
-            background:var(--bg);
-            color:var(--text);
-        }
+/* ---------- hero ---------- */
+.hero{padding:clamp(34px,6vw,64px) 18px clamp(18px,3vw,30px);text-align:center}
+.eyebrow{display:inline-block;color:var(--red);background:var(--red-soft);border-radius:30px;padding:8px 17px;font-size:14px;font-weight:800}
+.hero h2{font-size:clamp(26px,4.2vw,44px);line-height:1.4;margin:16px auto 12px;font-weight:900;max-width:860px}
+.hero p{max-width:720px;margin:auto;color:var(--muted);font-size:clamp(15.5px,2vw,18px);line-height:1.9}
 
-        .topbar{
-            height:74px;
-            background:linear-gradient(135deg,#c73a2f,#a92d25);
-            color:#fff;
-            display:flex;
-            align-items:center;
-            justify-content:center;
-            position:sticky;
-            top:0;
-            z-index:20;
-            box-shadow:0 4px 14px rgba(0,0,0,.12);
-        }
+/* ---------- layout ---------- */
+.wrap{width:min(1400px,94%);margin:0 auto}
+.section{margin:0 0 clamp(44px,6vw,72px)}
+.section-heading{display:flex;align-items:center;gap:12px;margin:0 0 8px;font-size:clamp(22px,3vw,29px);font-weight:900}
+.section-heading:before{content:"";width:6px;height:34px;background:var(--red);border-radius:8px;flex:none}
+.section-sub{color:var(--muted);margin:0 0 6px;font-size:clamp(14.5px,1.8vw,16.5px);line-height:1.85;max-width:820px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:38px 26px;padding-top:34px}
+.grid.pair{max-width:1000px;margin-inline:auto}
+@media(min-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1600px){.grid.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:38px 22px}}
 
-        .topbar-inner{
-            width:min(1100px,92%);
-            display:flex;
-            align-items:center;
-            justify-content:space-between;
-        }
+/* ---------- card (same look as the in-app plan cards) ---------- */
+.card{--a:var(--red);--a2:#e0574a;--soft:#fdecea;
+  position:relative;display:flex;flex-direction:column;background:#fff;border:2px solid var(--a);border-radius:28px;
+  padding:clamp(20px,2.4vw,28px);box-shadow:0 16px 40px color-mix(in srgb,var(--a) 13%,transparent);min-width:0}
+.card.basic{--a:#bd382a;--a2:#e0574a;--soft:#fdecea}
+.card.gold{--a:#b9800c;--a2:#e0a826;--soft:#fdf3dc}
+.card.cloud{--a:#4f46e5;--a2:#7c3aed;--soft:#ebeafd}
+.card.multi{--a:#2c3e55;--a2:#4b6384;--soft:#e8edf3}
+.card.lifetime{--a:#1f9d6b;--a2:#35c58a;--soft:#e4f6ee}
+.card.custom{--a:#0e7490;--a2:#14a3c7;--soft:#e0f4f9}
+.card.store{--a:#7c3aed;--a2:#a855f7;--soft:#f0e8fe}
+.card.delivery{--a:#e8730c;--a2:#f59e3b;--soft:#fdeedc}
 
-        .topbar h1{
-            font-size:25px;
-            margin:0;
-            font-weight:800;
-        }
+.badge{position:absolute;top:-19px;left:50%;transform:translateX(-50%);white-space:nowrap;
+  background:linear-gradient(90deg,var(--a),var(--a2));color:#fff;border-radius:30px;padding:9px 20px;font-size:14px;font-weight:800;
+  box-shadow:0 8px 18px color-mix(in srgb,var(--a) 35%,transparent)}
+.badge:first-letter{color:#ffd24d}
 
-        .top-icon{
-            color:#fff;
-            text-decoration:none;
-            font-size:32px;
-            line-height:1;
-        }
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.card-head h3{margin:0;font-size:clamp(22px,2.2vw,27px);font-weight:900;line-height:1.35}
+.chip{background:var(--soft);color:var(--a);border-radius:30px;padding:7px 14px;font-size:13px;font-weight:800;white-space:nowrap}
+.desc{margin:6px 0 18px;color:var(--muted);font-size:15.5px;line-height:1.95}
+.desc[hidden],.features[hidden]{display:none}
 
-        .hero{
-            text-align:center;
-            padding:48px 20px 28px;
-        }
+/* segmented controls */
+.seg{display:flex;gap:6px;background:#f6f6f8;border:1.5px solid var(--line);border-radius:17px;padding:6px;margin:0 0 4px}
+.seg button{flex:1;border:0;background:transparent;color:#5b6676;padding:13px 6px;border-radius:12px;font-weight:800;font-size:14.5px;white-space:nowrap;transition:.18s}
+.seg button.active{background:var(--red);color:#fff;box-shadow:0 5px 12px #bd382a40}
+.seg.variant{margin-bottom:14px}
+.seg.variant button.active{background:var(--a);box-shadow:0 5px 12px color-mix(in srgb,var(--a) 35%,transparent)}
+.seg.one-time{justify-content:center;padding:0;background:var(--soft);border-color:transparent}
+.seg.one-time span{padding:16px 8px;color:var(--a);font-weight:800;font-size:14.5px}
+.card-head + .seg.variant + .desc{margin-top:0}
 
-        .hero h2{
-            margin:0 0 14px;
-            font-size:36px;
-            line-height:1.4;
-            font-weight:900;
-        }
+/* price */
+.price-row{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 12px;margin:20px 0 4px}
+.price{font-size:clamp(44px,5vw,58px);font-weight:900;line-height:1.05;color:var(--ink);letter-spacing:-1px}
+.price.text{font-size:clamp(34px,4vw,42px);letter-spacing:0;color:var(--a)}
+.price .cur{font-size:.6em;margin-inline-end:4px;color:var(--a)}
+.unit{font-size:16px;color:var(--muted);font-weight:700}
+.note-line{margin:0 0 4px;font-size:13.5px;color:var(--muted);line-height:1.8}
+.band{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--soft);border-radius:16px;padding:14px 18px;margin-top:14px}
+.band strong{font-size:22px;color:var(--a);font-weight:900}
+.band span{color:#59606d;font-size:14px;font-weight:700}
 
-        .hero p{
-            margin:0 auto;
-            max-width:650px;
-            color:#888;
-            font-size:19px;
-            line-height:1.9;
-        }
+/* features */
+.features{list-style:none;margin:22px 0 0;padding:0;flex:1}
+.features li{display:grid;grid-template-columns:30px minmax(0,1fr);align-items:start;gap:14px;text-align:start;padding:10px 0;font-size:16px;line-height:1.7;font-weight:500}
+.features li:before{content:"✓";width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#fff;font-size:16px;font-weight:900;line-height:1;margin-top:-1px}
+.features li.key{font-weight:700}
+.features li.key:before{background:var(--a)}
+.features li.off{color:#a2a9b5;text-decoration:line-through}
+.features li.off:before{content:"✕";background:#cdd1d9;font-size:14px}
 
-        .section-title{
-            display:flex;
-            align-items:center;
-            gap:12px;
-            max-width:850px;
-            margin:28px auto 34px;
-            padding:0 18px;
-            font-size:27px;
-            font-weight:900;
-        }
+/* button */
+.cta{display:block;text-align:center;text-decoration:none;background:var(--a);color:#fff;border-radius:18px;padding:17px 16px;font-weight:800;font-size:17px;margin-top:26px;
+  box-shadow:0 10px 22px color-mix(in srgb,var(--a) 30%,transparent);transition:transform .18s,filter .18s}
+.cta:hover{filter:brightness(.93);transform:translateY(-2px)}
+.cta:focus-visible,.seg button:focus-visible,.top-icon:focus-visible{outline:3px solid #f0a79f;outline-offset:2px}
 
-        .section-title::before{
-            content:"";
-            width:7px;
-            height:44px;
-            border-radius:8px;
-            background:var(--red);
-            flex:none;
-        }
+.footer{text-align:center;color:#8993a0;font-size:13.5px;padding:6px 16px 46px;line-height:1.9}
 
-        .pricing-list{
-            width:min(760px,92%);
-            margin:0 auto 55px;
-        }
-
-        .plan{
-            background:#fff;
-            border:3px solid var(--red);
-            border-radius:28px;
-            padding:28px 38px 34px;
-            margin-bottom:34px;
-            box-shadow:0 8px 28px rgba(35,48,64,.06);
-            position:relative;
-            overflow:visible;
-        }
-
-        .plan.pro{border-color:var(--purple)}
-        .plan.multi{border-color:#2d9f99}
-        .plan.custom{border-color:#29394d}
-        .addon{border-color:#d38a1f}
-
-        .badge{
-            position:absolute;
-            top:-19px;
-            right:50%;
-            transform:translateX(50%);
-            padding:9px 24px;
-            border-radius:30px;
-            color:#fff;
-            background:linear-gradient(90deg,#ffb000,#ff5031);
-            font-size:16px;
-            font-weight:800;
-            white-space:nowrap;
-            box-shadow:0 5px 12px rgba(0,0,0,.14);
-        }
-
-        .pro .badge{background:linear-gradient(90deg,#4f3fe0,#7936df)}
-        .multi .badge{background:linear-gradient(90deg,#168f8a,#2eaea3)}
-        .custom .badge{background:#29394d}
-        .addon .badge{background:linear-gradient(90deg,#d88918,#efad22)}
-
-        .plan-head{
-            display:flex;
-            align-items:center;
-            justify-content:space-between;
-            gap:15px;
-            margin-top:10px;
-        }
-
-        .plan h3{
-            margin:0;
-            font-size:31px;
-            font-weight:900;
-        }
-
-        .plan-tag{
-            background:#f3dddd;
-            color:var(--red);
-            padding:7px 15px;
-            border-radius:22px;
-            font-weight:800;
-            font-size:14px;
-        }
-
-        .pro .plan-tag{color:#5142df;background:#e7e4ff}
-        .multi .plan-tag{color:#168f8a;background:#dff3f1}
-        .custom .plan-tag{color:#29394d;background:#e9edf2}
-        .addon .plan-tag{color:#a5670d;background:#fff0d2}
-
-        .description{
-            color:#999;
-            font-size:17px;
-            line-height:1.9;
-            margin:10px 0 20px;
-        }
-
-        .tabs{
-            display:flex;
-            background:#f4f4f4;
-            border:1px solid #ddd;
-            border-radius:16px;
-            padding:4px;
-            margin:18px 0 18px;
-        }
-
-        .tab{
-            flex:1;
-            border:0;
-            background:transparent;
-            border-radius:12px;
-            padding:12px 8px;
-            font-family:inherit;
-            font-size:16px;
-            font-weight:800;
-            color:#777;
-            cursor:pointer;
-        }
-
-        .tab.active{
-            background:var(--red);
-            color:#fff;
-            box-shadow:0 2px 7px rgba(0,0,0,.1);
-        }
-
-        .pro .tab.active{background:var(--purple)}
-        .multi .tab.active{background:#168f8a}
-        .custom .tab.active{background:#29394d}
-        .addon .tab.active{background:#c98719}
-
-        .price{
-            min-height:88px;
-            display:flex;
-            align-items:end;
-            justify-content:flex-start;
-            gap:10px;
-            margin:6px 0 18px;
-        }
-
-        .price strong{
-            font-size:48px;
-            line-height:1;
-            font-weight:900;
-        }
-
-        .price span{
-            color:#999;
-            font-size:18px;
-            margin-bottom:5px;
-        }
-
-        .price-note{
-            color:#888;
-            font-size:15px;
-            margin:-5px 0 15px;
-        }
-
-        .cta{
-            display:block;
-            width:100%;
-            border:0;
-            border-radius:17px;
-            padding:18px 20px;
-            color:#fff;
-            background:var(--red);
-            text-align:center;
-            text-decoration:none;
-            font-size:18px;
-            font-weight:900;
-            font-family:inherit;
-            cursor:pointer;
-            margin:8px 0 24px;
-        }
-
-        .pro .cta{background:var(--purple)}
-        .multi .cta{background:#168f8a}
-        .custom .cta{background:#29394d}
-        .addon .cta{background:#c98719}
-
-        .features{
-            list-style:none;
-            padding:0;
-            margin:0;
-        }
-
-        .features li{
-            position:relative;
-            padding:9px 38px 9px 0;
-            font-size:17px;
-            line-height:1.65;
-        }
-
-        .features li::before{
-            content:"✓";
-            position:absolute;
-            right:0;
-            top:9px;
-            width:26px;
-            height:26px;
-            border-radius:50%;
-            display:flex;
-            align-items:center;
-            justify-content:center;
-            background:var(--green);
-            color:#fff;
-            font-weight:900;
-        }
-
-        .features li.primary::before{
-            background:var(--red);
-        }
-
-        .pro .features li.primary::before{background:var(--red)}
-        .multi .features li.primary::before{background:#168f8a}
-
-        .custom-box{
-            text-align:center;
-            padding:15px 0 5px;
-        }
-
-        .custom-box strong{
-            display:block;
-            font-size:29px;
-            margin-bottom:8px;
-        }
-
-        .custom-box p{
-            color:#888;
-            line-height:1.9;
-            margin:0 0 18px;
-            font-size:17px;
-        }
-
-        .custom-price{
-            font-size:25px;
-            font-weight:900;
-            margin:10px 0 22px;
-        }
-
-        .addon-section{
-            padding-bottom:25px;
-        }
-
-        .footer-note{
-            text-align:center;
-            color:#999;
-            font-size:14px;
-            padding:10px 20px 45px;
-        }
-
-        @media(max-width:600px){
-            .topbar{height:70px}
-            .topbar h1{font-size:23px}
-            .hero{padding:38px 18px 24px}
-            .hero h2{font-size:29px}
-            .hero p{font-size:17px}
-            .section-title{font-size:24px;margin-bottom:32px}
-            .pricing-list{width:92%}
-            .plan{padding:27px 20px 28px;border-radius:24px}
-            .plan h3{font-size:27px}
-            .plan-head{align-items:flex-start}
-            .description{font-size:16px}
-            .price strong{font-size:43px}
-            .features li{font-size:16px}
-        }
-    </style>
+@media(max-width:480px){
+  .card{border-radius:24px;padding:20px 16px}
+  .seg button{font-size:13.5px;padding:12px 4px}
+  .features li{font-size:15.5px;gap:12px}
+  .badge{font-size:13px;padding:8px 16px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
-
 <body>
-
 <header class="topbar">
-    <div class="topbar-inner">
-        <a class="top-icon" href="index.html" aria-label="العودة">→</a>
-        <h1>باقات كاشيرك</h1>
-        <a class="top-icon" href="pricing.html" aria-label="تحديث">↻</a>
-    </div>
+  <div class="topbar-inner">
+    <a class="top-icon" href="index.html" aria-label="العودة"><svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+    <h1>باقات كاشيرك</h1>
+    <a class="top-icon" href="pricing.html" aria-label="تحديث"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5"/></svg></a>
+  </div>
 </header>
 
 <main>
-    <section class="hero">
-        <h2>ارتقِ بمبيعات متجرك إلى مستوى جديد</h2>
-        <p>اختر الخطة التي تناسب حجم أعمالك. أسعار واضحة وخيارات مرنة تناسب نمو متجرك.</p>
-    </section>
+<section class="hero">
+  <span class="eyebrow">حلول متكاملة لإدارة أعمالك</span>
+  <h2>كل ما يحتاجه نشاطك التجاري في منظومة واحدة</h2>
+  <p>ابدأ بنظام الكاشير الذي يناسبك، ثم أضف الشاشات والإدارة السحابية والمتجر الإلكتروني والتوصيل كلما توسع نشاطك.</p>
+</section>
 
-    <h2 class="section-title">خطط الاشتراك الأساسية</h2>
+<div class="wrap">
+  <section class="section">
+    <h2 class="section-heading">باقات نظام كاشيرك</h2>
+    <p class="section-sub">اختر مستوى التشغيل المناسب لمتجرك أو مطعمك. جميع الأسعار بالجنيه السوداني.</p>
+    <div class="grid four">
+    <article class="card basic" data-pricing>
+      
+      <header class="card-head"><h3>الباقة الأساسية</h3><span class="chip">جهاز كاشير واحد</span></header>
+      <p class="desc">نظام عملي لإدارة المبيعات والمخزون والحسابات اليومية، مناسب للمتاجر والمطاعم التي تبدأ بتنظيم عملياتها على جهاز واحد.</p>
+      <div class="seg" role="group" aria-label="مدة الاشتراك"><button type="button" class="active" data-period="monthly">شهري</button><button type="button" data-period="yearly">سنوي (وفر 17%)</button></div>
+      <div class="price-row"><strong class="price" data-m="40,000" data-y="400,000">40,000</strong><span class="unit" data-m="ج.س / شهر" data-y="ج.س / سنة">ج.س / شهر</span></div>
+      <p class="note-line" data-m="الاشتراك السنوي 400,000 ج.س — ما يعادل شهرين مجاناً." data-y="توفّر 80,000 ج.س مقارنة بالدفع الشهري (شهران مجاناً).">الاشتراك السنوي 400,000 ج.س — ما يعادل شهرين مجاناً.</p>
+      
+      <ul class="features">
+        <li class="key">تشغيل الكاشير على جهاز واحد</li>
+        <li class="key">إصدار فواتير المبيعات وإدارة المرتجعات</li>
+        <li class="key">إدارة المنتجات والأصناف والأسعار</li>
+        <li>إدارة المخزون وحركة الكميات</li>
+        <li>تسجيل المشتريات والمصروفات</li>
+        <li>تقارير المبيعات والأرباح</li>
+        <li>إدارة المستخدمين وصلاحيات الاستخدام الأساسية</li>
+        <li>العمل محلياً دون الاعتماد المستمر على الإنترنت</li>
+        <li>النسخ الاحتياطي المحلي</li>
+        <li class="off">مزامنة البيانات سحابياً والمتابعة عن بُعد</li>
+      </ul>
+      <a class="cta" href="https://wa.me/249920702900?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D9%86%D8%A7%20%D8%AA%D8%A7%D8%AC%D8%B1%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%B3%D8%B9%D8%B1%20%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A%D8%A9%20%D9%81%D9%8A%20%D9%83%D8%A7%D8%B4%D9%8A%D8%B1%D9%83." target="_blank" rel="noopener noreferrer">اشترك في الباقة الأساسية</a>
+    </article>
+    <article class="card gold" data-pricing>
+      <header class="card-head"><h3>باقة المحل الذهبي</h3><span class="chip">تعمل محلياً داخل الفرع</span></header>
+      <div class="seg variant" role="group" aria-label="نوع النشاط">
+        <button type="button" class="active" data-variant="store">المتجر الذهبي</button>
+        <button type="button" data-variant="restaurant">المطعم الذهبي</button></div>
+      <p class="desc" data-variant-panel="store">إدارة أكثر سلاسة للمتجر، مع توزيع العمل بين الكاشير وشاشة متابعة المدير وكاشير إضافي لتخفيف الضغط وقت الذروة.</p><p class="desc" data-variant-panel="restaurant" hidden>منظومة تشغيل للمطعم تربط الويترات والكاشير والمطبخ ومدير الفرع، لتسريع استقبال الطلبات وتجهيزها ومتابعتها.</p>
+      <div class="seg" role="group" aria-label="مدة الاشتراك"><button type="button" class="active" data-period="monthly">شهري</button><button type="button" data-period="yearly">سنوي (وفر 17%)</button></div>
+      <div class="price-row"><strong class="price" data-m="60,000" data-y="600,000">60,000</strong><span class="unit" data-m="ج.س / شهر" data-y="ج.س / سنة">ج.س / شهر</span></div>
+      <p class="note-line" data-m="السعر موحّد للمتجر أو المطعم — الاشتراك السنوي 600,000 ج.س." data-y="السعر موحّد للمتجر أو المطعم — توفّر 120,000 ج.س (شهران مجاناً).">السعر موحّد للمتجر أو المطعم — الاشتراك السنوي 600,000 ج.س.</p>
+      <ul class="features" data-variant-panel="store">
+        <li class="key">تطبيق الكاشير لإدارة عمليات البيع والمخزون</li>
+        <li class="key">شاشة متابعة لمدير الفرع لعرض حركة العمل لحظياً</li>
+        <li class="key">شاشة كاشير إضافية لاستقبال وتنفيذ الطلبات السريعة</li>
+        <li>اتصال محلي مباشر بين الشاشات في الوقت الفعلي</li>
+        <li>متابعة المبيعات والطلبات دون تعطيل عمل الكاشير</li>
+        <li>مراسلة بسيطة بين المدير والكاشير عند الحاجة</li>
+        <li>لا يتطلب رفع البيانات إلى السحابة</li>
+        <li class="off">مزامنة البيانات سحابياً والمتابعة عن بُعد</li>
+      </ul>
+      <ul class="features" data-variant-panel="restaurant" hidden>
+        <li class="key">شاشات ويترات لإدارة الطاولات وإرسال الطلبات</li>
+        <li class="key">إرسال الطلبات مباشرة إلى نظام إدارة المطبخ</li>
+        <li class="key">شاشة المطبخ لعرض الطلبات وتحديث حالة التجهيز</li>
+        <li>إشعار الكاشير عند جاهزية الطلبات</li>
+        <li>شاشة متابعة لمدير الفرع لمراقبة سير العمل</li>
+        <li>تواصل بين المدير والكاشير دون إرباك عمليات البيع</li>
+        <li>اتصال محلي لحظي بين جميع الشاشات دون اشتراط السحابة</li>
+        <li class="off">مزامنة البيانات سحابياً والمتابعة عن بُعد</li>
+      </ul>
+      <a class="cta" href="https://wa.me/249920702900?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D9%86%D8%A7%20%D8%AA%D8%A7%D8%AC%D8%B1%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%B3%D8%B9%D8%B1%20%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D9%81%D8%B1%D8%B9%20%D8%A7%D9%84%D8%B0%D9%87%D8%A8%D9%8A%20%D9%81%D9%8A%20%D9%83%D8%A7%D8%B4%D9%8A%D8%B1%D9%83." target="_blank" rel="noopener noreferrer">اشترك في باقة المحل الذهبي</a>
+    </article>
+    <article class="card cloud" data-pricing>
+      
+      <header class="card-head"><h3>باقة المحل السحابي</h3><span class="chip">إدارة سحابية</span></header>
+      <p class="desc">كل مزايا الفرع الذهبي، مع مزامنة البيانات سحابياً وإتاحة متابعة نشاطك وإدارته من خارج الفرع عبر تطبيق الإدارة.</p>
+      <div class="seg" role="group" aria-label="مدة الاشتراك"><button type="button" class="active" data-period="monthly">شهري</button><button type="button" data-period="yearly">سنوي (وفر 17%)</button></div>
+      <div class="price-row"><strong class="price" data-m="100,000" data-y="1,000,000">100,000</strong><span class="unit" data-m="ج.س / شهر" data-y="ج.س / سنة">ج.س / شهر</span></div>
+      <p class="note-line" data-m="الاشتراك السنوي 1,000,000 ج.س — ما يعادل شهرين مجاناً." data-y="توفّر 200,000 ج.س مقارنة بالدفع الشهري (شهران مجاناً).">الاشتراك السنوي 1,000,000 ج.س — ما يعادل شهرين مجاناً.</p>
+      
+      <ul class="features">
+        <li class="key">رفع ومزامنة بيانات الفرع سحابياً</li>
+        <li class="key">تطبيق إدارة منفصل لمتابعة النشاط عن بُعد</li>
+        <li class="key">متابعة سير العمل والمبيعات من خارج الفرع</li>
+        <li>جميع ميزات باقة الفرع الذهبي</li>
+        <li>تشغيل جهازي كاشير في الفرع نفسه</li>
+        <li>مزامنة مركزية بين جهازي الكاشير</li>
+        <li>متابعة البيانات عند توفر اتصال الإنترنت</li>
+      </ul>
+      <a class="cta" href="https://wa.me/249920702900?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D9%86%D8%A7%20%D8%AA%D8%A7%D8%AC%D8%B1%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%B3%D8%B9%D8%B1%20%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%20%D8%A7%D9%84%D8%B3%D8%AD%D8%A7%D8%A8%D9%8A%20%D9%81%D9%8A%20%D9%83%D8%A7%D8%B4%D9%8A%D8%B1%D9%83." target="_blank" rel="noopener noreferrer">اشترك في الباقة السحابية</a>
+    </article>
+    <article class="card multi" data-pricing>
+      
+      <header class="card-head"><h3>باقة الفروع المتعددة</h3><span class="chip">إدارة مركزية</span></header>
+      <p class="desc">إدارة عدة فروع من منظومة واحدة، مع متابعة مركزية للبيانات وسير العمل، ومنح كل فرع أدوات التشغيل والمتابعة الخاصة به.</p>
+      <div class="seg" role="group" aria-label="مدة الاشتراك"><button type="button" class="active" data-period="monthly">شهري</button><button type="button" data-period="yearly">سنوي (وفر 17%)</button></div>
+      <div class="price-row"><strong class="price" data-m="100,000" data-y="1,000,000">100,000</strong><span class="unit" data-m="ج.س / شهر" data-y="ج.س / سنة">ج.س / شهر</span></div>
+      <p class="note-line" data-m="السعر أعلاه للفرع الأساسي، ويُضاف سعر كل فرع إضافي." data-y="السعر أعلاه للفرع الأساسي، ويُضاف سعر كل فرع إضافي.">السعر أعلاه للفرع الأساسي، ويُضاف سعر كل فرع إضافي.</p>
+      <div class="band"><strong data-m="+ 40,000 ج.س" data-y="+ 400,000 ج.س">+ 40,000 ج.س</strong><span data-m="لكل فرع إضافي شهرياً" data-y="لكل فرع إضافي سنوياً">لكل فرع إضافي شهرياً</span></div>
+      <ul class="features">
+        <li class="key">إدارة مركزية لجميع الفروع من تطبيق الإدارة السحابي</li>
+        <li class="key">تقارير موحدة ومقارنة أداء الفروع</li>
+        <li class="key">إضافة فروع جديدة دون تغيير المنظومة</li>
+        <li>جهازا كاشير في كل فرع</li>
+        <li>شاشة متابعة لمدير كل فرع</li>
+        <li>متابعة المبيعات وحركة العمل لكل فرع</li>
+        <li>إدارة النشاط من مكان واحد وعن بُعد</li>
+      </ul>
+      <a class="cta" href="https://wa.me/249920702900?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D9%86%D8%A7%20%D8%AA%D8%A7%D8%AC%D8%B1%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%B3%D8%B9%D8%B1%20%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D9%81%D8%B1%D9%88%D8%B9%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%AF%D8%AF%D8%A9%20%D9%81%D9%8A%20%D9%83%D8%A7%D8%B4%D9%8A%D8%B1%D9%83." target="_blank" rel="noopener noreferrer">تواصل معنا للاشتراك في الفروع المتعددة</a>
+    </article>
+    </div>
+  </section>
 
-    <section class="pricing-list">
+  <section class="section">
+    <h2 class="section-heading">الشراء الدائم والحلول المخصصة</h2>
+    <p class="section-sub">لمن يفضّل دفع مبلغ واحد وامتلاك النسخة مدى الحياة، وللشركات التي تحتاج نسخة مصمّمة على مقاسها.</p>
+    <div class="grid pair">
+    <article class="card lifetime" data-pricing>
+      <span class="badge">★ دفعة واحدة — مدى الحياة</span>
+      <header class="card-head"><h3>باقة الشراء الدائم</h3><span class="chip">نسخة محلية شاملة</span></header>
+      <p class="desc">احصل على نسخة من التطبيق مدى الحياة بدفعة واحدة، بجميع مميزات النسخة الذهبية في نسخة محلية شاملة، دون اشتراك شهري أو سنوي.</p>
+      <div class="seg one-time" aria-hidden="true"><span>دفعة واحدة — مدى الحياة</span></div>
+      <div class="price-row"><strong class="price"><span class="cur">$</span>500</strong><span class="unit">دولار أمريكي / مرة واحدة</span></div>
+      <p class="note-line">لا توجد رسوم شهرية أو سنوية.</p>
+      
+      <ul class="features">
+        <li class="key">نسخة من التطبيق مدى الحياة بدفعة واحدة</li>
+        <li class="key">جميع مميزات النسخة الذهبية (للمتجر أو المطعم)</li>
+        <li class="key">نسخة محلية شاملة تعمل داخل الفرع</li>
+        <li>اتصال محلي مباشر بين الشاشات في الوقت الفعلي</li>
+        <li>لا تتطلب رفع البيانات إلى السحابة</li>
+        <li class="off">مزامنة البيانات سحابياً</li>
+        <li class="off">خدمات الباقة السحابية (المتابعة والإدارة عن بُعد)</li>
+        <li class="off">باقة المتجر الإلكتروني</li>
+      </ul>
+      <a class="cta" href="https://wa.me/249920702900?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D9%86%D8%A7%20%D8%AA%D8%A7%D8%AC%D8%B1%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%B3%D8%B9%D8%B1%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%B4%D8%B1%D8%A7%D8%A1%20%D8%A7%D9%84%D8%AF%D8%A7%D8%A6%D9%85%20%28%24500%29%20%D9%81%D9%8A%20%D9%83%D8%A7%D8%B4%D9%8A%D8%B1%D9%83." target="_blank" rel="noopener noreferrer">اشترِ النسخة الدائمة</a>
+    </article>
+    <article class="card custom" data-pricing>
+      <span class="badge">★ للشركات والأعمال الكبيرة</span>
+      <header class="card-head"><h3>باقة الاشتراك المخصص</h3><span class="chip">الأعمال والشركات</span></header>
+      <p class="desc">مناسبة للأعمال الكبيرة والشركات، حيث نُنشئ لك نسخة مخصصة من التطبيق حسب تفضيلات شركتك ومتطلبات عملك.</p>
+      <div class="seg one-time" aria-hidden="true"><span>تسعير خاص بكل شركة</span></div>
+      <div class="price-row"><strong class="price text">حسب الاتفاق</strong></div>
+      <p class="note-line">يُحدَّد السعر بعد دراسة احتياجاتك — تواصل معنا للتسعير.</p>
+      
+      <ul class="features">
+        <li class="key">إنشاء نسخة مخصصة من التطبيق حسب تفضيلات شركتك</li>
+        <li class="key">مناسبة للأعمال الكبيرة والشركات</li>
+        <li class="key">تخصيص المزايا والإعدادات بما يلائم طبيعة عملك</li>
+        <li>دراسة احتياجاتك مع فريقنا قبل التنفيذ</li>
+        <li>السعر حسب الاتفاق ونطاق التخصيص المطلوب</li>
+      </ul>
+      <a class="cta" href="https://wa.me/249920702900?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D9%86%D8%A7%20%D8%AA%D8%A7%D8%AC%D8%B1%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D8%A7%D9%84%D9%85%D8%AE%D8%B5%D8%B5%20%D9%84%D9%84%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D9%88%D8%B3%D8%B9%D8%B1%D9%87%D8%A7%20%D9%81%D9%8A%20%D9%83%D8%A7%D8%B4%D9%8A%D8%B1%D9%83." target="_blank" rel="noopener noreferrer">تواصل معنا للتسعير</a>
+    </article>
+    </div>
+  </section>
 
-        <!-- BASIC -->
-        <article class="plan">
-            <div class="badge">مناسب للمحلات الصغيرة</div>
-
-            <div class="plan-head">
-                <h3>الخطة الأساسية</h3>
-                <span class="plan-tag">جهاز واحد</span>
-            </div>
-
-            <p class="description">
-                كاشير أوفلاين يعمل على جهاز واحد لإدارة عمليات البيع والمخزون.
-            </p>
-
-            <div class="tabs" data-plan="basic">
-                <button class="tab active" data-period="monthly">شهري</button>
-                <button class="tab" data-period="yearly">سنوي (وفر)</button>
-            </div>
-
-            <div class="price">
-                <strong data-monthly="30,000" data-yearly="300,000">30,000</strong>
-                <span>ج.س / شهر</span>
-            </div>
-
-            <p class="price-note">الدفع السنوي: 300,000 ج.س</p>
-
-            <a class="cta" href="#">اشترك في الأساسية</a>
-
-            <ul class="features">
-                <li class="primary">كاشير أوفلاين على جهاز واحد</li>
-                <li class="primary">إدارة المتجر ونقطة البيع من نفس الجهاز</li>
-                <li>إنشاء فواتير مبيعات غير محدودة</li>
-                <li>إدارة كاملة للمخزون والمنتجات</li>
-                <li>تقارير وأرباح مفصلة</li>
-                <li>دعم فني عبر واتساب</li>
-            </ul>
-        </article>
-
-        <!-- PRO -->
-        <article class="plan pro">
-            <div class="badge">الأكثر طلباً — للأعمال النامية ⭐</div>
-
-            <div class="plan-head">
-                <h3>المتقدمة (Pro)</h3>
-                <span class="plan-tag">عدة أجهزة</span>
-            </div>
-
-            <p class="description">
-                إدارة الفرع من عدة أجهزة مع رفع البيانات سحابياً وتطبيق إدارة منفصل.
-            </p>
-
-            <div class="tabs" data-plan="pro">
-                <button class="tab active" data-period="monthly">شهري</button>
-                <button class="tab" data-period="yearly">سنوي (وفر)</button>
-            </div>
-
-            <div class="price">
-                <strong data-monthly="60,000" data-yearly="600,000">60,000</strong>
-                <span>ج.س / شهر</span>
-            </div>
-
-            <p class="price-note">الدفع السنوي: 600,000 ج.س</p>
-
-            <a class="cta" href="#">اشترك في باقة برو</a>
-
-            <ul class="features">
-                <li class="primary">إضافة عدة أجهزة كاشير لنفس الفرع</li>
-                <li class="primary">دخول الإدارة ومتابعة المبيعات لحظياً</li>
-                <li class="primary">مزامنة سحابية فورية بين الأجهزة</li>
-                <li>إنشاء فواتير مبيعات ومشتريات غير محدودة</li>
-                <li>إدارة كاملة للمخزون والمنتجات والباركود</li>
-                <li>تقارير وأرباح مفصلة مع تحليلات ذكية</li>
-                <li>إدارة ورديات الموظفين وصلاحيات المستخدمين</li>
-                <li>نسخ احتياطي واستعادة سحابية تلقائية</li>
-                <li>تطبيق إدارة منفصل</li>
-                <li>دعم فني ذو أولوية عبر واتساب</li>
-            </ul>
-        </article>
-
-        <!-- MULTI BRANCH -->
-        <article class="plan multi">
-            <div class="badge">لأصحاب الفروع المتعددة</div>
-
-            <div class="plan-head">
-                <h3>باقة الفروع المتعددة</h3>
-                <span class="plan-tag">فروع وأجهزة متعددة</span>
-            </div>
-
-            <p class="description">
-                إدارة عدة فروع وعدة أجهزة بشكل متزامن مع تطبيق إدارة منفصل.
-            </p>
-
-            <div class="tabs" data-plan="multi">
-                <button class="tab active" data-period="monthly">شهري</button>
-                <button class="tab" data-period="yearly">سنوي</button>
-            </div>
-
-            <div class="price">
-                <strong>30,000</strong>
-                <span>ج.س / فرع / شهر</span>
-            </div>
-
-            <p class="price-note">30,000 ج.س لكل فرع. السعر النهائي يعتمد على عدد الفروع.</p>
-
-            <a class="cta" href="#">تواصل معنا للاشتراك</a>
-
-            <ul class="features">
-                <li class="primary">إدارة عدة فروع من نظام واحد</li>
-                <li class="primary">عدة أجهزة كاشير لكل فرع</li>
-                <li class="primary">مزامنة البيانات بين الفروع والأجهزة</li>
-                <li>تطبيق إدارة منفصل</li>
-                <li>متابعة المبيعات والمخزون للفروع</li>
-                <li>تقارير موحدة وإدارة مركزية</li>
-            </ul>
-        </article>
-
-        <!-- CUSTOM -->
-        <article class="plan custom">
-            <div class="badge">حلول المؤسسات</div>
-
-            <div class="plan-head">
-                <h3>الباقة المخصصة</h3>
-                <span class="plan-tag">حسب الاحتياجات</span>
-            </div>
-
-            <p class="description">
-                تصميم وتطوير النظام ليناسب احتياجات المؤسسات والأنشطة التجارية الكبيرة.
-            </p>
-
-            <div class="tabs" data-plan="custom">
-                <button class="tab active" data-period="monthly">شهري</button>
-                <button class="tab" data-period="yearly">سنوي</button>
-            </div>
-
-            <div class="custom-box">
-                <strong>تسعير حسب الاحتياجات</strong>
-                <p>
-                    نحدد السعر بعد دراسة حجم العمل، عدد الفروع والأجهزة،
-                    والخصائص المطلوبة للمؤسسة.
-                </p>
-                <div class="custom-price">اطلب عرضاً مخصصاً</div>
-            </div>
-
-            <a class="cta" href="#">اطلب عرضاً مخصصاً</a>
-
-            <ul class="features">
-                <li>حلول مصممة خصيصاً للمؤسسات الكبيرة</li>
-                <li>تخصيص النظام حسب طبيعة النشاط</li>
-                <li>دعم التوسع وعدد كبير من المستخدمين والفروع</li>
-                <li>تطوير خصائص خاصة حسب الحاجة</li>
-            </ul>
-        </article>
-
-    </section>
-
-    <section class="addon-section">
-        <h2 class="section-title">العناصر الإضافية</h2>
-
-        <div class="pricing-list">
-
-            <!-- E-COMMERCE -->
-            <article class="plan addon">
-                <div class="badge">متجر إلكتروني متكامل</div>
-
-                <div class="plan-head">
-                    <h3>باقة المتجر الإلكتروني</h3>
-                    <span class="plan-tag">إضافة اختيارية</span>
-                </div>
-
-                <p class="description">
-                    أنشئ متجرك الإلكتروني بالكامل بدون خبرة برمجية،
-                    وانشر منتجاتك وابدأ استقبال الطلبات.
-                </p>
-
-                <div class="tabs" data-plan="store">
-                    <button class="tab active" data-period="monthly">شهري</button>
-                    <button class="tab" data-period="yearly">سنوي (وفر)</button>
-                </div>
-
-                <div class="price">
-                    <strong data-monthly="40,000" data-yearly="400,000">40,000</strong>
-                    <span>ج.س / شهر</span>
-                </div>
-
-                <p class="price-note">الدفع السنوي: 400,000 ج.س</p>
-
-                <a class="cta" href="#">أضف المتجر الإلكتروني</a>
-
-                <ul class="features">
-                    <li class="primary">إنشاء متجر إلكتروني متكامل بدون برمجة</li>
-                    <li>نشر وإدارة المنتجات بسهولة</li>
-                    <li>تخصيص مظهر المتجر</li>
-                    <li>استقبال وإدارة الطلبات</li>
-                    <li>ربط المتجر بمنتجات ومخزون كاشيرك</li>
-                </ul>
-            </article>
-
-        </div>
-    </section>
-
-    <p class="footer-note">جميع الأسعار بالجنيه السوداني (ج.س).</p>
+  <section class="section">
+    <h2 class="section-heading">الخدمات الإضافية</h2>
+    <p class="section-sub">أضف خدمات رقمية مستقلة إلى اشتراك كاشيرك، ووسّع قنوات البيع والتوصيل حسب احتياج نشاطك.</p>
+    <div class="grid pair">
+    <article class="card store" data-pricing>
+      
+      <header class="card-head"><h3>باقة المتجر الإلكتروني</h3><span class="chip">وسّع مبيعاتك</span></header>
+      <p class="desc">أنشئ متجرك الإلكتروني بنفسك خلال دقائق، واعرض منتجاتك واستقبل طلبات العملاء عن بُعد، مع ربط المتجر بمنتجاتك ومخزونك في كاشيرك.</p>
+      <div class="seg" role="group" aria-label="مدة الاشتراك"><button type="button" class="active" data-period="monthly">شهري</button><button type="button" data-period="yearly">سنوي (وفر 17%)</button></div>
+      <div class="price-row"><strong class="price" data-m="50,000" data-y="500,000">50,000</strong><span class="unit" data-m="ج.س / شهر" data-y="ج.س / سنة">ج.س / شهر</span></div>
+      <p class="note-line" data-m="الاشتراك السنوي 500,000 ج.س." data-y="توفّر 100,000 ج.س مقارنة بالدفع الشهري.">الاشتراك السنوي 500,000 ج.س.</p>
+      
+      <ul class="features">
+        <li class="key">إنشاء متجر إلكتروني وإطلاقه ذاتياً</li>
+        <li class="key">عرض المنتجات وإدارة بياناتها</li>
+        <li class="key">استقبال طلبات العملاء عن بُعد</li>
+        <li>ربط المنتجات والمخزون بكاشيرك</li>
+        <li>تطبيق أندرويد مستقل للمتجر كميزة مجانية حالياً</li>
+      </ul>
+      <a class="cta" href="https://wa.me/249920702900?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D9%86%D8%A7%20%D8%AA%D8%A7%D8%AC%D8%B1%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%B3%D8%B9%D8%B1%20%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D9%85%D8%AA%D8%AC%D8%B1%20%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%20%D9%81%D9%8A%20%D9%83%D8%A7%D8%B4%D9%8A%D8%B1%D9%83." target="_blank" rel="noopener noreferrer">أضف باقة المتجر الإلكتروني</a>
+    </article>
+    <article class="card delivery" data-pricing>
+      
+      <header class="card-head"><h3>باقة إدارة التوصيل والشحن</h3><span class="chip">نظّم التوصيل</span></header>
+      <p class="desc">نظام لإدارة دورة التوصيل من استلام الطلب وحتى تسليمه، وتنظيم التواصل بين التاجر والمندوب والعميل وشركات الشحن.</p>
+      <div class="seg" role="group" aria-label="مدة الاشتراك"><button type="button" class="active" data-period="monthly">شهري</button><button type="button" data-period="yearly">سنوي (وفر 17%)</button></div>
+      <div class="price-row"><strong class="price" data-m="50,000" data-y="500,000">50,000</strong><span class="unit" data-m="ج.س / شهر" data-y="ج.س / سنة">ج.س / شهر</span></div>
+      <p class="note-line" data-m="الاشتراك السنوي 500,000 ج.س." data-y="توفّر 100,000 ج.س مقارنة بالدفع الشهري.">الاشتراك السنوي 500,000 ج.س.</p>
+      
+      <ul class="features">
+        <li class="key">تسجيل المندوبين وإدارة بياناتهم</li>
+        <li class="key">استلام الطلبات من المتجر أو تسجيلها يدوياً</li>
+        <li class="key">توزيع الطلبات والتنسيق مع المندوبين</li>
+        <li>إصدار بوليصات الشحن ومتابعة حالتها</li>
+        <li>التواصل مع العميل والمندوب</li>
+        <li>الربط مع شركات الشحن المتاحة بعد تفعيل التكامل</li>
+      </ul>
+      <a class="cta" href="https://wa.me/249920702900?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D9%86%D8%A7%20%D8%AA%D8%A7%D8%AC%D8%B1%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%B3%D8%B9%D8%B1%20%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AA%D9%88%D8%B5%D9%8A%D9%84%20%D9%88%D8%A7%D9%84%D8%B4%D8%AD%D9%86%20%D9%81%D9%8A%20%D9%83%D8%A7%D8%B4%D9%8A%D8%B1%D9%83." target="_blank" rel="noopener noreferrer">أضف باقة إدارة التوصيل</a>
+    </article>
+    </div>
+  </section>
+</div>
 </main>
 
+<footer class="footer">جميع الأسعار بالجنيه السوداني (ج.س)، عدا باقة الشراء الدائم فسعرها بالدولار الأمريكي.<br>الاشتراك السنوي يعادل قيمة 10 أشهر.</footer>
+
 <script>
-document.querySelectorAll(".tabs").forEach(tabs => {
-    const buttons = tabs.querySelectorAll(".tab");
-    const card = tabs.closest(".plan");
-    const price = card.querySelector(".price strong");
-    const unit = card.querySelector(".price span");
-    const note = card.querySelector(".price-note");
-
-    buttons.forEach(button => {
-        button.addEventListener("click", () => {
-            buttons.forEach(b => b.classList.remove("active"));
-            button.classList.add("active");
-
-            const period = button.dataset.period;
-
-            if (price && price.dataset.monthly && price.dataset.yearly) {
-                if (period === "yearly") {
-                    price.textContent = price.dataset.yearly;
-                    unit.textContent = "ج.س / سنة";
-                    note.style.display = "none";
-                } else {
-                    price.textContent = price.dataset.monthly;
-                    unit.textContent = "ج.س / شهر";
-                    note.style.display = "";
-                }
-            }
-        });
+document.querySelectorAll('[data-pricing]').forEach(function(card){
+  var periodBtns = card.querySelectorAll('[data-period]');
+  periodBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      periodBtns.forEach(function(b){ b.classList.toggle('active', b === btn); });
+      var yearly = btn.dataset.period === 'yearly';
+      card.querySelectorAll('[data-m]').forEach(function(el){
+        el.textContent = yearly ? el.dataset.y : el.dataset.m;
+      });
     });
+  });
+  var variantBtns = card.querySelectorAll('[data-variant]');
+  variantBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      variantBtns.forEach(function(b){ b.classList.toggle('active', b === btn); });
+      card.querySelectorAll('[data-variant-panel]').forEach(function(p){
+        p.hidden = p.dataset.variantPanel !== btn.dataset.variant;
+      });
+    });
+  });
 });
 </script>
-
 </body>
 </html>
