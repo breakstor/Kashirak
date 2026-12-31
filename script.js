@@ -73,6 +73,13 @@
         });
     }
 
+    // Prevent placeholder download links from jumping to the top
+    document.querySelectorAll('a.download-coming-soon[href="#"]').forEach((link) => {
+        link.addEventListener("click", (event) => {
+            event.preventDefault();
+        });
+    });
+
     // Subtle hero phone movement on desktop only
     let ticking = false;
     window.addEventListener("scroll", () => {

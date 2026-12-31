@@ -1166,6 +1166,26 @@ a { -webkit-tap-highlight-color: transparent; }
 }
 .download-coming-soon { cursor: default; }
 .download-coming-soon:hover { transform: none !important; }
+.download-app-pos .btn-download-lite {
+    background: #fff5f3;
+    color: var(--primary-color);
+    border: 1.5px solid rgba(189, 56, 42, .35);
+    box-shadow: 0 8px 20px rgba(189, 56, 42, .08);
+}
+.download-app-pos .btn-download-lite:not(.download-coming-soon):hover {
+    background: #ffece8;
+    border-color: var(--primary-color);
+    transform: scale(1.02);
+}
+.download-app-pos .btn-download-lite .download-symbol {
+    background: rgba(189, 56, 42, .12);
+}
+.download-app-pos .btn-download-lite .download-symbol svg {
+    fill: var(--primary-color);
+}
+.download-app-pos .btn-download-lite .download-symbol-android svg circle {
+    fill: #fff5f3;
+}
 .download-app-remote .download-coming-soon { background: #26364d; box-shadow: 0 12px 30px rgba(38,54,77,.15); }
 .download-app-remote .download-coming-soon:hover { background: #26364d; }
 
